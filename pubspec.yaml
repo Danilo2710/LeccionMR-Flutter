@@ -1,0 +1,49 @@
+name: leccion_mr
+description: "Lecciones de Escuela Sabática 2027 — Los Milagros de Jesús (Flutter)"
+publish_to: 'none'
+
+version: 1.0.0+10000
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  cupertino_icons: ^1.0.8
+  firebase_core: ^5.2.0
+  firebase_auth: ^7.1.0
+  cloud_firestore: ^7.2.0
+  google_sign_in: ^7.2.0
+  http: ^1.6.0
+  shared_preferences: ^2.5.6
+  just_audio: ^0.10.6
+  audio_service: ^0.18.19
+  audio_session: ^0.2.4
+  share_plus: ^13.3.1
+  url_launcher: ^6.3.3
+  wakelock_plus: ^1.8.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/lessons.json
+    - assets/data/matutinas.json
+    - assets/images/
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  image_path: "assets/images/icon.png"
+  min_sdk_android: 24
+  adaptive_icon_background: "#1A2236"
+  adaptive_icon_foreground: "assets/images/icon.png"
+  remove_alpha_ios: true

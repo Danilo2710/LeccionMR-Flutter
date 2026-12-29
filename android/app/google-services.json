@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "329531539665",
+    "project_id": "leccion2026",
+    "storage_bucket": "leccion2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:329531539665:android:5109d9c8bc8233e10285f0",
+        "android_client_info": {
+          "package_name": "com.danilosandoval.LeccionMR_2026"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "329531539665-8glof8booceucvush6q108ip4tlg4nl9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.danilosandoval.LeccionMR_2026",
+            "certificate_hash": "23a1bd021537edf9eaaf37feb439d1ff864840a0"
+          }
+        },
+        {
+          "client_id": "329531539665-vnjfdl4q2bk9aofjajm0j4lrbbfbda5u.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAp8JRva9QU7400dSwKRu9b_mrBZPfkvns"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "329531539665-vnjfdl4q2bk9aofjajm0j4lrbbfbda5u.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:329531539665:android:0878e4aed8e374050285f0",
+        "android_client_info": {
+          "package_name": "com.danilosandoval.LeccionMR_2027"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "329531539665-vnjfdl4q2bk9aofjajm0j4lrbbfbda5u.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAp8JRva9QU7400dSwKRu9b_mrBZPfkvns"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "329531539665-vnjfdl4q2bk9aofjajm0j4lrbbfbda5u.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
