@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import '../core/app_constants.dart';
 import '../models/community_response.dart';
 import '../models/lesson.dart';
@@ -181,26 +180,15 @@ class LeccionController extends ChangeNotifier {
     }
   }
 
-  void _updateWakelock(bool enable) {
-    if (kIsWeb) return;
-    if (enable) {
-      WakelockPlus.enable().catchError((_) {});
-    } else {
-      WakelockPlus.disable().catchError((_) {});
-    }
-  }
-
   Future<void> openHome() async {
     activeSection = AppSection.home;
     currentLesson = null;
-    _updateWakelock(false);
     notifyListeners();
   }
 
   Future<void> openMatutinas() async {
     activeSection = AppSection.matutinas;
     currentLesson = null;
-    _updateWakelock(false);
     final now = DateTime.now();
     displayedMonth = DateTime(now.year, now.month);
     await selectMatutinaDate(now);
@@ -209,7 +197,6 @@ class LeccionController extends ChangeNotifier {
   void openAbout() {
     activeSection = AppSection.about;
     currentLesson = null;
-    _updateWakelock(false);
     notifyListeners();
   }
 
@@ -221,7 +208,6 @@ class LeccionController extends ChangeNotifier {
     activeSection = AppSection.lesson;
     inlineSaveStatus.clear();
     await _loadLessonLocalState(lesson);
-    _updateWakelock(true);
     notifyListeners();
   }
 

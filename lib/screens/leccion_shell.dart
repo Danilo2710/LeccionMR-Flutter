@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import '../core/app_constants.dart';
 import '../core/app_theme.dart';
 import '../state/leccion_controller.dart';
@@ -13,16 +15,59 @@ import 'lesson_screen.dart';
 import 'matutinas_screen.dart';
 
 class LeccionShell extends StatefulWidget {
-  const LeccionShell({super.key, required this.controller});
+  const LeccionShell({
+    super.key,
+    required this.controller,
+    this.onWakelockChanged,
+  });
 
   final LeccionController controller;
+  final ValueChanged<bool>? onWakelockChanged;
 
   @override
   State<LeccionShell> createState() => _LeccionShellState();
 }
 
-class _LeccionShellState extends State<LeccionShell> {
+class _LeccionShellState extends State<LeccionShell> with WidgetsBindingObserver {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool? _isScreenAwake;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _syncScreenAwake(true);
+  }
+
+  void _syncScreenAwake(bool keepOn) {
+    if (_isScreenAwake == keepOn) return;
+    _isScreenAwake = keepOn;
+    widget.onWakelockChanged?.call(keepOn);
+    if (!kIsWeb) {
+      WakelockPlus.toggle(enable: keepOn).catchError((_) {});
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        _syncScreenAwake(true);
+      case AppLifecycleState.paused:
+      case AppLifecycleState.detached:
+      case AppLifecycleState.hidden:
+        _syncScreenAwake(false);
+      case AppLifecycleState.inactive:
+        break;
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _syncScreenAwake(false);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -250,12 +250,18 @@ void main() {
       await tester.runAsync(() => controller.initialize());
       controller.dismissSplash();
 
+      final wakeLog = <bool>[];
       await tester.pumpWidget(
         MaterialApp(
-          home: LeccionShell(controller: controller),
+          home: LeccionShell(
+            controller: controller,
+            onWakelockChanged: wakeLog.add,
+          ),
         ),
       );
+      expect(wakeLog, [true]);
       expect(find.text('LECCIONES (30)'), findsOneWidget);
+      expect(find.text('Sábado, 2 de enero de 2027'), findsOneWidget);
       expect(find.text('Matutinas y Vespertinas'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
@@ -264,12 +270,29 @@ void main() {
       expect(find.text('Regresar'), findsNothing);
       expect(find.text('Inicio'), findsOneWidget);
       expect(find.text('DOMINGO'), findsOneWidget);
+      expect(wakeLog, [true]);
       expect(tester.takeException(), isNull);
 
       await tester.runAsync(() => controller.openMatutinas());
       await tester.pump();
       expect(find.text('Matutinas y Vespertinas'), findsWidgets);
+      expect(wakeLog, [true]);
       expect(tester.takeException(), isNull);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.pump();
+      expect(wakeLog, [true, false]);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(wakeLog, [true, false, true]);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      expect(wakeLog, [true, false, true, false]);
 
       controller.dispose();
     });

@@ -308,24 +308,57 @@ class _LeccionNavigationPanelState extends State<LeccionNavigationPanel> {
                           ),
                           child: Row(
                             children: [
-                              Icon(
-                                lesson.icon == 'star'
-                                    ? Icons.star_rounded
-                                    : Icons.book_rounded,
-                                size: 17,
-                                color: const Color(0xFFDFA14B),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Icon(
+                                  lesson.icon == 'star'
+                                      ? Icons.star_rounded
+                                      : Icons.book_rounded,
+                                  size: 17,
+                                  color: const Color(0xFFDFA14B),
+                                ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: Text(
-                                  lesson.title,
-                                  style: TextStyle(
-                                    fontSize: 13.5,
-                                    fontWeight: selected
-                                        ? FontWeight.w700
-                                        : FontWeight.w400,
-                                    color: Colors.white,
-                                  ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      lesson.title,
+                                      style: TextStyle(
+                                        fontSize: 13.5,
+                                        fontWeight: selected
+                                            ? FontWeight.w700
+                                            : FontWeight.w400,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    if (lesson.date.isNotEmpty) ...[
+                                      const SizedBox(height: 3),
+                                      Row(
+                                        children: [
+                                          const Icon(
+                                            Icons.calendar_today_rounded,
+                                            size: 11,
+                                            color: Color(0xCCECC173),
+                                          ),
+                                          const SizedBox(width: 5),
+                                          Expanded(
+                                            child: Text(
+                                              lesson.date,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 11.2,
+                                                fontWeight: FontWeight.w500,
+                                                color: Color(0xB8ECC173),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ],
                                 ),
                               ),
                             ],
